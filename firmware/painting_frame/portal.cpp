@@ -7,6 +7,7 @@
 #include <WiFi.h>
 #include <algorithm>
 #include <vector>
+#include "battery.h"
 #include "generated.h"
 #include "ota.h"
 #include "settings_page.h"
@@ -92,6 +93,7 @@ static void handle_state() {
   j += "\"ssid\":" + q(cfg->ssid) + ",";
   j += "\"location\":" + q(cfg->location) + ",";
   j += "\"report\":" + q(last_report()) + ",";
+  j += "\"batteryPercent\":" + String(battery_percent()) + ",\"batteryLow\":" + String(battery_low() ? "true" : "false") + ",";
   j += "\"reportChecked\":" + String(report_checked() ? "true" : "false") + ",";
   j += "\"source\":" + String(cfg->source) + ",";
   j += "\"siteUrl\":" + q(cfg->site_url) + ",";

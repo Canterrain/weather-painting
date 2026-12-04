@@ -117,6 +117,7 @@ footer { color:var(--muted); font-size:13px; margin-top:24px; text-align:center;
   <section>
     <h2>Software</h2>
     <p id="fwVersion" class="note"></p>
+    <p id="battery" class="note"></p>
     <label class="choice" style="cursor:default"><input type="checkbox" id="autoUpdate">
       <span><b>Install updates automatically</b>The frame checks once a day.</span></label>
     <div class="row"><button id="checkUpdate" type="button">Check for an update</button>
@@ -174,6 +175,9 @@ async function refresh() {
     : "Not checked yet. At its next update, the frame checks weather radar and nearby airports' reports for rain, snow, thunder, and fog.";
   $("autoUpdate").checked = state.autoUpdate;
   $("fwVersion").textContent = "This frame has version " + state.version + ".";
+  $("battery").textContent = state.batteryLow
+    ? "Battery low, please charge soon. The painting shows a label until it's charged."
+    : "Battery about " + state.batteryPercent + "% when this page opened. It reads full while the frame is plugged in.";
   $("canvasSize").textContent = state.canvas[0] + "×" + state.canvas[1];
   const src = state.source === 1 ? "mine" : !state.siteUrl ? "default" : isGallery(state.siteUrl) ? "gallery" : "site";
   if (!document.querySelector("input[name=source]:checked")) {

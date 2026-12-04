@@ -7,5 +7,6 @@
 // a new line and "\n\n" leaves a gap.
 void draw_screen(const Canvas &c, const char *title, const char *body);
 
-// A boxed label in the bottom-left corner, over the painting.
-void draw_caption(const Canvas &c, const char *text);
+// A boxed label in a bottom corner, over the painting: the demo's caption on
+// the left, the low-battery label on the right.
+void draw_caption(const Canvas &c, const char *text, bool right = false);

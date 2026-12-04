@@ -23,10 +23,10 @@ void draw_screen(const Canvas &c, const char *title, const char *body) {
   }
 }
 
-void draw_caption(const Canvas &c, const char *text) {
+void draw_caption(const Canvas &c, const char *text, bool right) {
   const GFXfont *f = &FreeSansBold18pt7b;
   int pad = 18, w = text_width(f, text) + 2 * pad, h = f->yAdvance + 2 * pad;
-  int x = 30, y = c.height() - h - 30;
+  int x = right ? c.width() - w - 30 : 30, y = c.height() - h - 30;
   canvas_fill(c, x, y, w, h, INK_BLACK);
   canvas_fill(c, x + 4, y + 4, w - 8, h - 8, INK_WHITE);
   draw_text(c, f, x + pad, y + pad + f->yAdvance * 3 / 4, text, INK_BLACK);

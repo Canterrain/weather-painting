@@ -1,11 +1,13 @@
 {
-  "version": "0.2.9",
-  "builtAt": "2026-11-20T22:21:04+00:00",
+  "version": "0.3.0",
+  "builtAt": "2026-12-04T20:26:56+00:00",
   "fqbn": "esp32:esp32:XIAO_ESP32S3:PSRAM=opi",
-  "sourceSha256": "941efce9579a1a0efca1b2544db6a1f897bc64863566f58859fa18594a980322",
+  "sourceSha256": "79608c3d5aa324f043e13140adbb042ec01e5ead072ce657ff07f83f279f0829",
   "sourceFiles": [
     "astro.cpp",
     "astro.h",
+    "battery.cpp",
+    "battery.h",
     "config.example.h",
     "demo.cpp",
     "demo.h",
@@ -58,8 +60,8 @@
     {
       "path": "firmware.bin",
       "offset": 65536,
-      "bytes": 1443568,
-      "sha256": "b8415b22d7b299f921112a7981ff73b0b7dbcb039cd746814073aa8765adf5ae"
+      "bytes": 1455696,
+      "sha256": "6808b2c0fe917725e2ba34928543a64fe9d9cda77c9f6189f8527ad91e72860a"
     }
   ]
 }

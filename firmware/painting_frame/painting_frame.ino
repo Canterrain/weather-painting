@@ -20,6 +20,7 @@
 #include <time.h>
 #include "esp_sleep.h"
 #include "TFT_eSPI.h"
+#include "battery.h"
 #include "demo.h"
 #include "generated.h"
 #include "ota.h"
@@ -221,6 +222,7 @@ static void build_and_show(const Scene &scene, const std::vector<Decision> &laye
     fail_and_sleep("couldn't build the painting");
   }
   if (caption.length()) draw_caption(canvas_for(frame), caption.c_str());
+  if (battery_low()) draw_caption(canvas_for(frame), "Battery low, please charge soon.", true);
   push(frame);
   free(frame);
   g_notice = 0;
@@ -321,6 +323,9 @@ void setup() {
   while (any_button_down()) delay(20);   // the press that woke us isn't a new one
   g_pressed = 0;
 
+  battery_read();
+  LOG.printf("battery %d mV (about %d%%)%s\n", battery_mv(), battery_percent(), battery_low() ? ", low" : "");
+
   load_settings(settings);
 
   pinMode(PIN_SD_EN, OUTPUT); digitalWrite(PIN_SD_EN, HIGH);
@@ -384,6 +389,7 @@ void setup() {
                    "My own painting is chosen, but no layers are uploaded.\n\n"
                    "Press the bottom button to open settings and upload them.");
   uint32_t sig = fnv(fnv(2166136261u, version), painting_dir());
+  if (battery_low()) sig = fnv(sig, "battery low");   // the label comes and goes with a redraw
   LOG.printf("%d layers:", (int)layers.size());
   for (auto &d : layers) {
     LOG.printf(" %s", d.id.c_str());

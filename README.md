@@ -61,6 +61,8 @@ Hang the frame in landscape with its buttons on the right. It checks the weather
 
 If the Wi-Fi or internet goes down, as in a power cut, the frame shows a notice and tries again every few minutes. The painting comes back on its own once the connection does, or press the top button to try right away.
 
+When the battery gets down to about 5%, a small "Battery low, please charge soon." label appears in the bottom-right corner of the painting. It goes away once the frame is charged. The settings page also shows roughly how much charge is left.
+
 | Button | What it does |
 | --- | --- |
 | **Top** | Redraw now. In the demo, go back to the real weather. In settings, close them. |
